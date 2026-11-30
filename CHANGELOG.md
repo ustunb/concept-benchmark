@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.0 — unreleased
+## 0.7.0 — 2026-11-30
 
 numpy, torch and torchvision are no longer pinned, so the package installs next to other libraries.
 
