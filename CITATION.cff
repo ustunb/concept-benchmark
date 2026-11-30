@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Measuring What Matters: Synthetic Benchmarks for Concept Bottleneck Models"
 type: software
-version: 0.6.0
+version: 0.7.0
 date-released: 2026-11-24
 url: "https://github.com/ustunb/concept-benchmark"
 repository-code: "https://github.com/ustunb/concept-benchmark"

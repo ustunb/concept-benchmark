@@ -27,6 +27,8 @@ cd concept-benchmark
 uv sync
 ```
 
+Generated datasets are the same with any supported numpy and torch. Trained models can change with the torch version: `uv sync` installs the versions the paper's models were trained with, and so does `pip install "concept-benchmark[paper]"`.
+
 Verify the installation:
 
 ```bash
