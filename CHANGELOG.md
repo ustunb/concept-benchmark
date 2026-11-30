@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 — unreleased
+
+### Fixed
+
+- **Robot images are drawn as in the paper again.** pero 0.32 (released 2026-11-01) draws the robots slightly differently (11–20% of the pixels of a 32 px image), so a fresh `pip install` since then, of this or any earlier release, gave robots that differ from the paper's and the Hugging Face images; concepts and labels were unchanged. pero is now capped below 0.32 (`pero>=0.18.0,<0.32`), and `tests/test_robot_drawing.py` checks the pixels of six robots against the paper's. The 0.7.0 finding (images identical across numpy 2.0.2–2.5.5 and torch 2.6–2.15) holds for a fixed pero. Sudoku boards are unaffected.
+
 ## 0.7.0 — 2026-11-30
 
 numpy, torch and torchvision are no longer pinned, so the package installs next to other libraries.
