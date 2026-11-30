@@ -667,7 +667,7 @@ wheels = [
 
 [[package]]
 name = "concept-benchmark"
-version = "0.7.0"
+version = "0.7.1"
 source = { editable = "." }
 dependencies = [
     { name = "colorir" },
@@ -741,7 +741,7 @@ requires-dist = [
     { name = "openai", marker = "extra == 'llm'", specifier = ">=1.0.0" },
     { name = "opencv-python-headless", specifier = ">=4.10" },
     { name = "pandas", specifier = ">=2.3.1" },
-    { name = "pero", specifier = ">=0.18.0" },
+    { name = "pero", specifier = ">=0.18.0,<0.32" },
     { name = "pillow", specifier = ">=10.0.0" },
     { name = "pycairo", specifier = ">=1.28.0" },
     { name = "pyyaml", specifier = ">=6.0" },
