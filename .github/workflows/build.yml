@@ -113,6 +113,11 @@ jobs:
           - os: windows-latest
             python-version: "3.12"
             extras: ""
+          # the lowest numpy/torch/torchvision the package allows
+          - os: ubuntu-latest
+            python-version: "3.10"
+            extras: ""
+            deps: "numpy==2.0.2 torch==2.6.0 torchvision==0.21.0"
     steps:
       - uses: actions/checkout@v4
       - name: Install cairo (pycairo builds from source on Linux)
@@ -133,7 +138,7 @@ jobs:
           PY=$(ls ./wheel-env/bin/python 2>/dev/null || ls ./wheel-env/Scripts/python.exe)
           echo "PY=$PY" >> "$GITHUB_ENV"
           WHEEL=$(ls dist/*.whl)
-          $PY -m pip install "$WHEEL${{ matrix.extras }}" pytest pytest-xdist scikit-learn
+          $PY -m pip install "$WHEEL${{ matrix.extras }}" ${{ matrix.deps }} pytest pytest-xdist scikit-learn
       - name: Import, version, examples and the documented data API
         shell: bash
         env:

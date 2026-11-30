@@ -26,9 +26,10 @@ classifiers = [
 requires-python = ">=3.10"
 
 dependencies = [
-    # Generated datasets are byte-identical from numpy 2.0.2 / torch 2.6.0 to
-    # numpy 2.5.5 / torch 2.15.0; trained models can differ, so the `paper`
-    # extra pins the versions the paper's models were trained with.
+    # Generated robot images and Sudoku boards are byte-identical from numpy 2.0.2 /
+    # torch 2.6.0 to numpy 2.5.5 / torch 2.15.0; trained models can differ. The
+    # `paper` extra and [tool.uv] constraint-dependencies keep the paper's versions
+    # (and uv.lock); re-run tests/test_robot_pipeline_regression.py when changing them.
     "numpy>=2.0",
     "torch>=2.6",
     "torchvision>=0.21",
@@ -73,6 +74,7 @@ docs = ["sphinx>=7.0", "furo>=2024.1.29", "myst-parser>=2.0", "sphinx-copybutton
 
 [tool.uv]
 default-groups = ["dev"]
+constraint-dependencies = ["numpy==2.2.6", "torch==2.8.0", "torchvision==0.23.0"]
 
 [build-system]
 requires = ["hatchling"]

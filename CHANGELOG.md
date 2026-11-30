@@ -6,7 +6,8 @@ numpy, torch and torchvision are no longer pinned, so the package installs next 
 
 ### Changed
 
-- **Dependencies:** `numpy>=2.0`, `torch>=2.6`, `torchvision>=0.21` instead of `numpy==2.2.6`, `torch==2.8.0`, `torchvision==0.23.0`. The paper's datasets (both robot concept sets, Sudoku at 50 px and 10 px) are byte-identical from numpy 2.0.2 / torch 2.6.0 to numpy 2.5.5 / torch 2.15.0: data generation uses numpy's random numbers only. Trained models can change with the torch version, so the new `paper` extra (`pip install "concept-benchmark[paper]"`) pins the versions the paper's models were trained with; `uv sync` in the repository still installs them.
+- **Dependencies:** `numpy>=2.0`, `torch>=2.6`, `torchvision>=0.21` instead of `numpy==2.2.6`, `torch==2.8.0`, `torchvision==0.23.0`. The paper's robot images (both concept sets) and Sudoku boards (50 px and 10 px) are byte-identical from numpy 2.0.2 / torch 2.6.0 to numpy 2.5.5 / torch 2.15.0: their generation uses numpy's random numbers only. Trained models, including the digit reader of the Sudoku pipeline's `ocr` stage, can change with the torch version, so the new `paper` extra (`pip install "concept-benchmark[paper]"`, Python 3.10–3.13) pins the versions the paper's models were trained with; `uv sync` in the repository still installs them (`[tool.uv] constraint-dependencies`).
+- **CI:** the wheel job also runs with the lowest supported versions (numpy 2.0.2, torch 2.6.0, torchvision 0.21.0).
 
 ## 0.6.0 — 2026-11-24
 
