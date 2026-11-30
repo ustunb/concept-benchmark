@@ -53,6 +53,8 @@ cd concept-benchmark
 uv sync
 ```
 
+Generated robot images and Sudoku boards are the same with any supported numpy and torch. Trained models, including the Sudoku digit reader, can change with the torch version: `uv sync` installs the versions the paper's models were trained with, and so does `pip install "concept-benchmark[paper]"` (Python 3.10–3.13).
+
 Verify the installation:
 
 ```bash

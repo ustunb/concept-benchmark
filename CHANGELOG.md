@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 — unreleased
+
+numpy, torch and torchvision are no longer pinned, so the package installs next to other libraries.
+
+### Changed
+
+- **Dependencies:** `numpy>=2.0`, `torch>=2.6`, `torchvision>=0.21` instead of `numpy==2.2.6`, `torch==2.8.0`, `torchvision==0.23.0`. The paper's robot images (both concept sets) and Sudoku boards (50 px and 10 px) are byte-identical from numpy 2.0.2 / torch 2.6.0 to numpy 2.5.5 / torch 2.15.0: their generation uses numpy's random numbers only. Trained models, including the digit reader of the Sudoku pipeline's `ocr` stage, can change with the torch version, so the new `paper` extra (`pip install "concept-benchmark[paper]"`, Python 3.10–3.13) pins the versions the paper's models were trained with; `uv sync` in the repository still installs them (`[tool.uv] constraint-dependencies`).
+- **CI:** the wheel job also runs with the lowest supported versions (numpy 2.0.2, torch 2.6.0, torchvision 0.21.0).
+
 ## 0.6.0 — 2026-11-24
 
 The paper's default automated concept labels and intervention answers now come with the package, so `pip install` covers the automated concept sets and interveners of the paper without CLIP, an LLM, or the repository.

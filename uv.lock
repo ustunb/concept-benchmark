@@ -16,6 +16,13 @@ resolution-markers = [
     "(python_full_version < '3.11' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version < '3.11' and sys_platform != 'darwin' and sys_platform != 'linux')",
 ]
 
+[manifest]
+constraints = [
+    { name = "numpy", specifier = "==2.2.6" },
+    { name = "torch", specifier = "==2.8.0" },
+    { name = "torchvision", specifier = "==0.23.0" },
+]
+
 [[package]]
 name = "accessible-pygments"
 version = "0.0.5"
@@ -660,7 +667,7 @@ wheels = [
 
 [[package]]
 name = "concept-benchmark"
-version = "0.6.0"
+version = "0.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "colorir" },
@@ -689,6 +696,11 @@ llm = [
     { name = "anthropic" },
     { name = "google-genai" },
     { name = "openai" },
+]
+paper = [
+    { name = "numpy" },
+    { name = "torch" },
+    { name = "torchvision" },
 ]
 
 [package.dev-dependencies]
@@ -724,7 +736,8 @@ requires-dist = [
     { name = "dill", specifier = ">=0.3.8" },
     { name = "google-genai", marker = "extra == 'llm'", specifier = ">=1.0.0" },
     { name = "matplotlib", specifier = ">=3.10.3" },
-    { name = "numpy", specifier = "==2.2.6" },
+    { name = "numpy", specifier = ">=2.0" },
+    { name = "numpy", marker = "extra == 'paper'", specifier = "==2.2.6" },
     { name = "openai", marker = "extra == 'llm'", specifier = ">=1.0.0" },
     { name = "opencv-python-headless", specifier = ">=4.10" },
     { name = "pandas", specifier = ">=2.3.1" },
@@ -735,11 +748,13 @@ requires-dist = [
     { name = "renumics-spotlight", marker = "extra == 'explore'", specifier = ">=1.6" },
     { name = "scikit-learn", specifier = ">=1.7.0" },
     { name = "scipy", specifier = ">=1.15.3" },
-    { name = "torch", specifier = "==2.8.0" },
-    { name = "torchvision", specifier = "==0.23.0" },
+    { name = "torch", specifier = ">=2.6" },
+    { name = "torch", marker = "extra == 'paper'", specifier = "==2.8.0" },
+    { name = "torchvision", specifier = ">=0.21" },
+    { name = "torchvision", marker = "extra == 'paper'", specifier = "==0.23.0" },
     { name = "tqdm", specifier = ">=4.67.1" },
 ]
-provides-extras = ["explore", "llm"]
+provides-extras = ["explore", "llm", "paper"]
 
 [package.metadata.requires-dev]
 dev = [

@@ -1,6 +1,6 @@
 [project]
 name = "concept-benchmark"
-version = "0.6.0"
+version = "0.7.0"
 description = "Synthetic benchmarks for evaluating Concept Bottleneck Models."
 license = "MIT"
 license-files = ["LICENSE"]
@@ -26,12 +26,13 @@ classifiers = [
 requires-python = ">=3.10"
 
 dependencies = [
-    # Pinned: Conv2d output and Bernoulli sampling vary across versions, so an
-    # upgrade changes generated labels and trained models. Re-run
-    # tests/test_robot_pipeline_regression.py before relaxing these pins.
-    "numpy==2.2.6",
-    "torch==2.8.0",
-    "torchvision==0.23.0",
+    # Generated robot images and Sudoku boards are byte-identical from numpy 2.0.2 /
+    # torch 2.6.0 to numpy 2.5.5 / torch 2.15.0; trained models can differ. The
+    # `paper` extra and [tool.uv] constraint-dependencies keep the paper's versions
+    # (and uv.lock); re-run tests/test_robot_pipeline_regression.py when changing them.
+    "numpy>=2.0",
+    "torch>=2.6",
+    "torchvision>=0.21",
     "pandas>=2.3.1",
     "scikit-learn>=1.7.0",
     "scipy>=1.15.3",
@@ -49,6 +50,7 @@ dependencies = [
 [project.optional-dependencies]
 explore = ["renumics-spotlight>=1.6"]
 llm = ["google-genai>=1.0.0", "openai>=1.0.0", "anthropic>=0.30.0"]
+paper = ["numpy==2.2.6", "torch==2.8.0", "torchvision==0.23.0"]
 
 [project.urls]
 Repository = "https://github.com/ustunb/concept-benchmark"
@@ -72,6 +74,7 @@ docs = ["sphinx>=7.0", "furo>=2024.1.29", "myst-parser>=2.0", "sphinx-copybutton
 
 [tool.uv]
 default-groups = ["dev"]
+constraint-dependencies = ["numpy==2.2.6", "torch==2.8.0", "torchvision==0.23.0"]
 
 [build-system]
 requires = ["hatchling"]
